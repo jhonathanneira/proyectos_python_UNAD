@@ -1,0 +1,38 @@
+#Nombre: Jhonathan Julian Neira Guio
+#Grupo: 213022A_2204
+#Programa: Ingeniería en Inteligencia Artificial y Ciencia de Datos
+#Curso: Fundamentos de Programación
+#Código fuente: Problema 5:
+#Descripción: Programa para sumar las horas totales de 4 empleados
+
+
+"""se crea la matriz"""
+# Formato: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+
+horas_equipo = [
+    ["jhonathan",8, 8, 8, 8, 8],
+    ["julian", 8, 8, 8, 10, 10],
+    ["antonella", 8, 8, 8, 5, 5],
+    ["lenna", 8, 8, 8, 10, 8],
+]
+
+
+"""se define la funcion"""
+
+def analizar_jornada(recurso):
+
+    """Calcula el total de horas semanales y clasifica la jornada."""
+
+    horas = recurso[1:]
+    total_horas = sum(horas)
+
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+    return total_horas, clasificacion
+
+for empleado in horas_equipo:
+    nombre = empleado [0]
+    total, estado = analizar_jornada (empleado)
+    print(f"empleado: {nombre} | Total Horas : {total} | Jornada: {estado}")
